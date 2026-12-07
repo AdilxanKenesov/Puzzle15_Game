@@ -186,17 +186,6 @@ leaderboards/{3|4|5}/entries/{uid}   name, moves, seconds, updatedAt   (best res
 | [`ci.yml`](.github/workflows/ci.yml) | push to `master`, pull requests | Unit and screenshot tests, Lint, debug APK; uploads reports and the APK |
 | [`release.yml`](.github/workflows/release.yml) | tag `v*` or manual | Tests, then a signed AAB and APK with the R8 mapping. Attaches them to a GitHub Release and, if configured, uploads the AAB to the Play **internal** track |
 
-Repository secrets for releases:
-
-| Secret | Value |
-|---|---|
-| `PUZZLE15_KEYSTORE_BASE64` | `base64 -w0 keystore/puzzle15-upload.jks` |
-| `PUZZLE15_KEYSTORE_PASSWORD` | upload keystore password |
-| `PUZZLE15_KEY_ALIAS` | `puzzle15-upload` |
-| `PUZZLE15_KEY_PASSWORD` | upload key password |
-| `PLAY_SERVICE_ACCOUNT_JSON` | *(optional)* Play Console service-account JSON for automatic uploads |
-
-To release, run `git tag v1.0.0 && git push origin v1.0.0`. Google Play requires the very first AAB to be uploaded by hand in the Play Console; after that the workflow can publish on its own.
 
 ## Privacy
 
